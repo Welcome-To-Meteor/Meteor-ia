@@ -1,0 +1,5 @@
+node_modules/
+dist/
+meteor/fotos/
+meteor/mapas/
+src/marca/

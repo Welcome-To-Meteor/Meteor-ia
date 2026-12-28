@@ -1,0 +1,13 @@
+{
+  "manifest_version": 1,
+  "id": "mi-app",
+  "name": "Novedades del equipo",
+  "description": "El equipo anota visitas, entregas y novedades, y se ve qué falta por resolver.",
+  "entry": "index.html",
+  "permissions": [
+    { "operation": "records.list", "reason": "Mostrar lo que anotó el equipo." },
+    { "operation": "records.create", "reason": "Anotar una novedad y marcarla como resuelta." },
+    { "operation": "contacts.list", "reason": "Escoger de qué cliente es, y mostrar su nombre." }
+  ],
+  "surfaces": { "menu": { "label": "Novedades" } }
+}

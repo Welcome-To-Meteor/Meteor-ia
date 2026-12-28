@@ -1,0 +1,32 @@
+{
+  "manifest_version": 1,
+  "id": "reservas-de-ejemplo",
+  "name": "Reservas",
+  "description": "Reserva las sillas del local y avisa cuando una queda confirmada.",
+  "entry": "index.html",
+  "permissions": [
+    { "operation": "records.query", "reason": "Mostrar las reservas del día." },
+    { "operation": "records.insert", "reason": "Guardar una reserva sin vender dos veces la misma silla." },
+    { "operation": "records.update", "reason": "Marcar una reserva como confirmada." }
+  ],
+  "data": {
+    "schema_version": 1,
+    "types": {
+      "reserva": {
+        "label": "Reserva",
+        "access": "team",
+        "key": { "required": true, "hint": "silla|inicio" },
+        "fields": {
+          "silla": { "type": "text", "required": true, "index": true, "max": 40 },
+          "inicio": { "type": "datetime", "required": true, "index": true },
+          "estado": { "type": "select", "required": true, "options": ["pendiente", "confirmada"], "index": true },
+          "notas": { "type": "text", "max": 500 }
+        }
+      }
+    }
+  },
+  "flows": [
+    { "name": "confirmar-reserva", "reason": "Avisar que la reserva quedó confirmada.", "input": { "reserva": { "type": "number", "required": true } } }
+  ],
+  "surfaces": { "menu": { "label": "Reservas" } }
+}

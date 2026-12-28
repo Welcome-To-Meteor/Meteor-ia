@@ -1,0 +1,18 @@
+/* Lo propio de esta plataforma. Lo demás ya viene en `pulso/` y en `kit/`. */
+.cabeza { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.cabeza > .fr { flex: 1 1 420px; }
+.dias { display: flex; align-items: center; gap: 4px; }
+.dias b { min-width: 9.5em; font-weight: 600; text-align: center; }
+.dias b::first-letter { text-transform: uppercase; }
+.hoja { display: grid; gap: 18px; }
+.hoja h2 { font-size: 24px; }
+.hoja > .k-actions .m-btn { flex: 1 1 auto; }
+.horas { display: flex; flex-wrap: wrap; gap: 8px; }
+.material { width: 100%; border-radius: 16px; }
+@media (max-width: 819px) {
+  .cabeza { gap: 12px; }
+  .cabeza > .fr { flex-basis: 100%; }
+  .cabeza > .k-actions { width: 100%; }
+  .dias { flex: 1 0 100%; }
+  .dias b { flex: 1; }
+}

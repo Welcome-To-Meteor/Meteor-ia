@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "meteor-apps": {
+      "type": "http",
+      "url": "https://api.met.meteor.com.co/api/v1/mcp/apps"
+    }
+  }
+}

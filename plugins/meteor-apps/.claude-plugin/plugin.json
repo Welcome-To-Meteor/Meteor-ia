@@ -1,0 +1,15 @@
+{
+  "name": "meteor-apps",
+  "displayName": "Apps de Meteor",
+  "version": "0.6.0",
+  "description": "Construye aplicaciones completas sobre Meteor: pantallas, datos, colecciones, flujos y Mets. Las deja listas para que el dueño las apruebe.",
+  "author": {
+    "name": "Meteor",
+    "url": "https://meteor.com.co"
+  },
+  "homepage": "https://github.com/Welcome-To-Meteor/meteor-ia",
+  "repository": "https://github.com/Welcome-To-Meteor/meteor-ia",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://meteor.com.co/politica-de-privacidad",
+  "keywords": ["apps", "meteor"]
+}

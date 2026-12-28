@@ -1,0 +1,26 @@
+{
+  "pulso": {
+    "para": "Ver qué está pasando ahora en varios lugares y qué te necesita: clases, consultorios, canchas, mesas, máquinas.",
+    "color": "#E5173F", "letra": "instrument-sans", "radio": 12, "titulo": 600,
+    "claro": { "fondo": "#FFFFFF", "alto": "#FFFFFF", "fila": "#F7F7F9", "tinta": "#16141C", "tinta2": "#5C5866", "tinta3": "#76727F" },
+    "oscuro": { "fondo": "#111015", "alto": "#1F1D25", "fila": "#18161D", "tinta": "#F5F3F8", "tinta2": "#B0ABBA", "tinta3": "#8F8A9A", "marca": "#FF4D6D" }
+  },
+  "foco": {
+    "para": "Decidir uno por uno, rápido y con las consecuencias a la vista: pedidos, cartera, solicitudes, casos.",
+    "color": "#D11A3A", "letra": "geist", "radio": 12, "titulo": 500,
+    "claro": { "fondo": "#FFFFFF", "alto": "#FFFFFF", "fila": "#F6F6F7", "tinta": "#111214", "tinta2": "#5B5E66", "tinta3": "#767983" },
+    "oscuro": { "fondo": "#0D0E10", "alto": "#1A1C20", "fila": "#15171A", "tinta": "#F1F2F4", "tinta2": "#A3A7B0", "tinta3": "#868A94", "marca": "#FF5470" }
+  },
+  "bolsillo": {
+    "para": "Alguien de pie, con el celular en una mano: su próxima hora, un gesto para confirmar y su avance.",
+    "color": "#2747E8", "letra": "host-grotesk", "radio": 22, "titulo": 700,
+    "claro": { "fondo": "#FFFFFF", "alto": "#FFFFFF", "fila": "#F4F5F8", "tinta": "#0F121B", "tinta2": "#5A6070", "tinta3": "#767C8C" },
+    "oscuro": { "fondo": "#0C0D12", "alto": "#1C1F29", "fila": "#151821", "tinta": "#F2F4FB", "tinta2": "#AAB0C0", "tinta3": "#8A90A1", "marca": "#8298FF" }
+  },
+  "lugar": {
+    "para": "Escoger sobre el espacio mismo: un edificio, un plano, un salón, un mapa de puestos.",
+    "color": "#2C6B4A", "letra": "hanken", "radio": 18, "titulo": 500,
+    "claro": { "fondo": "#F1F0EE", "alto": "#FFFFFF", "fila": "#E7E6E3", "tinta": "#1B1D1A", "tinta2": "#565A54", "tinta3": "#767A73" },
+    "oscuro": { "fondo": "#15161C", "alto": "#20222B", "fila": "#1C1E26", "tinta": "#F3F2F7", "tinta2": "#B4B4C2", "tinta3": "#9393A3", "marca": "#7FD0A5" }
+  }
+}

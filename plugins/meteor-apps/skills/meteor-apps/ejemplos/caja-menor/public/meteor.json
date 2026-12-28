@@ -1,0 +1,31 @@
+{
+  "manifest_version": 1,
+  "id": "caja-menor",
+  "name": "Caja menor",
+  "description": "El equipo anota los gastos pequeños con la foto del recibo, y se ve cuánto falta por revisar.",
+  "entry": "index.html",
+  "permissions": [
+    { "operation": "records.query", "reason": "Mostrar los gastos por revisar." },
+    { "operation": "records.aggregate", "reason": "Sumar lo que falta por revisar, por categoría." },
+    { "operation": "records.insert", "reason": "Anotar un gasto." },
+    { "operation": "records.update", "reason": "Marcar un gasto como revisado." }
+  ],
+  "data": {
+    "schema_version": 1,
+    "types": {
+      "gasto": {
+        "label": "Gasto",
+        "access": "team",
+        "fields": {
+          "concepto": { "type": "text", "required": true, "max": 120 },
+          "valor": { "type": "number", "required": true, "index": true, "min": 0 },
+          "categoria": { "type": "select", "required": true, "options": ["transporte", "comida", "insumos", "otro"], "index": true },
+          "fecha": { "type": "date", "required": true, "index": true },
+          "estado": { "type": "select", "required": true, "options": ["pendiente", "revisado"], "index": true },
+          "recibo": { "type": "file" }
+        }
+      }
+    }
+  },
+  "surfaces": { "menu": { "label": "Caja menor" } }
+}
