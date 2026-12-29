@@ -1317,6 +1317,25 @@
     background: none;
     color: var(--tinta2);
   }
+  .mnav .deci span {
+    white-space: nowrap;
+  }
+  .nec {
+    display: grid;
+    gap: 4px;
+  }
+  .nec h2 {
+    margin: 0 0 8px;
+    font-size: 24px;
+  }
+  .nec button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    text-align: start;
+    font-weight: 600;
+  }
   .deci .k-cara {
     box-shadow: 0 0 0 2px var(--tinta);
   }

@@ -34,10 +34,10 @@ Las horas van en minutos: `minutesOf(iso)`. `now` es `minutesOf(useNow())`. Lo q
 De dos a cuatro salidas, y siempre una que sea esperar o decir que no. Si no puedes calcular un efecto con datos reales, no lo muestres.
 
 **`bolsillo/bolsillo.jsx`** · `PocketFrame` · `Moment` (la hora sobre una imagen) · `SlideToConfirm` · `Pass` (lo que queda al confirmar) · `PickSheet` (otra hora) · `LiftSet` (contar con una mano; es de gimnasio: para otro oficio, dibuja el tuyo) · `StackChart` (el avance hecho con las cosas mismas) · `WeekDots`.
-Hoy la abre el equipo de la empresa. **Que cada cliente entre y vea lo suyo todavía no está:** no lo prometas.
+La abre el equipo de la empresa. **Que cada cliente entre y vea lo suyo** se habilita por cuenta: [para-tus-clientes.md](../referencia/para-tus-clientes.md).
 
 **`lugar/lugar.jsx`** · `PlaceFrame` · `Place` (la imagen, con lo que se toca encima) · `PhraseFilter` y `PhraseResults` · `DayDial` (la luz a otra hora) · `PlacePanel`, `Legend`, `InterestRow` y `SunBand`.
-Necesitas una imagen del sitio, horizontal y vertical, y el contorno de cada cosa en porcentaje (`[[x, y], …]`): pídele a la persona el plano o el render. Con una sola imagen, deja un solo `lights` y quita `DayDial`. Una app no se abre al público: la usa el equipo.
+Necesitas una imagen del sitio, horizontal y vertical, y el contorno de cada cosa en porcentaje (`[[x, y], …]`): pídele a la persona el plano o el render. Con una sola imagen, deja un solo `lights` y quita `DayDial`.
 
 **De todos** (`kit/vivo.jsx`): `Avatar`, `AvatarStack`, `LookPicker`, `Icon`, `Sheet`, `CommandPalette` (⌘K), `Rolling`, `spring`, `useNow` y `useMedia`.
 

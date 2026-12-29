@@ -147,6 +147,7 @@ const dejar = window.meteor.records?.watch('pedido', refrescar); // o ['pedido',
 - Si la lectura falla, deja en pantalla lo que ya tenías.
 - **No guardes nada dentro de esa función:** guardar es otro cambio, y la app se llamaría a sí misma sin parar.
 - Avisa de los registros de la app (`records.*`). No avisa de contactos, citas ni colecciones.
+- No pidas `records.aggregate` cada vez que te avisan: admite 30 por minuto por persona y 120 entre todas, y la pantalla se demora. Saca el total de las filas que leíste solo si la respuesta trae `has_more: false`. Si hay más, pide la suma aparte, máximo una vez por minuto.
 - No la combines con `setInterval`: preguntar por reloj gasta de las 120 llamadas por minuto y no llega antes.
 
 ## Leer una lista
@@ -441,7 +442,7 @@ El kit informa solo el tema y el idioma. No dice la moneda, el país, la zona ho
 
 El kit de verdad solo responde dentro de Meteor. La plantilla trae uno de prueba que imita permisos, topes, tipos y errores, y el mismo marco, con sus bloqueos:
 
-- `npm run probar`: construye, revisa y abre la app en ocho situaciones. Dice qué falla y cómo se arregla, y deja una foto de cada una en `meteor/fotos/`.
+- `npm run probar`: construye, revisa y abre la app en nueve situaciones, y en una más si tiene algo para clientes. Dice qué falla y cómo se arregla, y deja una foto de cada una en `meteor/fotos/`.
 - `npm run ver`: lo mismo, para usarla tú en el navegador.
 - `npm run dev`: para escribir la pantalla con recarga al instante. Aquí **no** está el marco: un `<form>` con `action` manda, y dentro de Meteor no.
 

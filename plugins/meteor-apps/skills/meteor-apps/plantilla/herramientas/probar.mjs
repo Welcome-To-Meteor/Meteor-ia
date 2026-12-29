@@ -4,7 +4,7 @@
  *  1. Tipos al día y sin errores (si está TypeScript).
  *  2. Tus pruebas (`pruebas/*.test.mjs`).
  *  3. El build, y lo que Meteor bloquea o rechaza (`revisar.mjs`).
- *  4. La app abierta en el marco, en ocho situaciones, con una foto de cada una en `meteor/fotos/`.
+ *  4. La app abierta en el marco, en cada situación, con una foto de cada una en `meteor/fotos/`.
  *     Necesita Chrome o Edge; sin él, corre `npm run ver` y mírala tú.
  *
  * Sale con 1 si algo falla. Con `--rapido` se salta el paso 4.

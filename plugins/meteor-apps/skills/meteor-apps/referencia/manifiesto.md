@@ -10,7 +10,7 @@
   - Manifiesto: [`manifest_missing`](#manifest_missing), [`manifest_invalid`](#manifest_invalid), [`manifest_version_unsupported`](#manifest_version_unsupported), [`manifest_field_unknown`](#manifest_field_unknown), [`manifest_field_invalid`](#manifest_field_invalid), [`manifest_text_too_long`](#manifest_text_too_long), [`manifest_id_invalid`](#manifest_id_invalid), [`manifest_id_changed`](#manifest_id_changed), [`permissions_invalid`](#permissions_invalid), [`action_unknown`](#action_unknown), [`not_available`](#not_available), [`data_change_unsafe`](#data_change_unsafe), [`operation_unknown`](#operation_unknown)
   - Archivos del paquete: [`entry_not_found`](#entry_not_found), [`file_rejected`](#file_rejected), [`file_content_mismatch`](#file_content_mismatch), [`path_reserved`](#path_reserved), [`secret_detected`](#secret_detected), [`network_not_allowed`](#network_not_allowed), [`path_absolute`](#path_absolute), [`polling_too_fast`](#polling_too_fast), [`install_file_invalid`](#install_file_invalid), [`flow_step_not_allowed`](#flow_step_not_allowed), [`flow_uses_ai`](#flow_uses_ai), [`deploy_empty`](#deploy_empty), [`deploy_too_many_files`](#deploy_too_many_files), [`deploy_too_large`](#deploy_too_large)
   - Subida: [`bundle_summary_invalid`](#bundle_summary_invalid), [`bundle_too_large`](#bundle_too_large), [`app_installed_from_partner`](#app_installed_from_partner), [`deploy_in_progress`](#deploy_in_progress), [`upload_not_found`](#upload_not_found), [`upload_expired`](#upload_expired), [`upload_busy`](#upload_busy), [`content_length_required`](#content_length_required), [`bundle_missing`](#bundle_missing), [`zip_invalid`](#zip_invalid), [`zip_size_mismatch`](#zip_size_mismatch), [`zip_hash_mismatch`](#zip_hash_mismatch), [`bundle_mismatch`](#bundle_mismatch), [`deploy_files_rejected`](#deploy_files_rejected), [`deploy_upload_failed`](#deploy_upload_failed), [`deploy_not_uploading`](#deploy_not_uploading), [`deploy_failed`](#deploy_failed)
-  - Envío a revisión: [`confirm_required`](#confirm_required), [`deploy_not_found`](#deploy_not_found), [`deploy_not_ready`](#deploy_not_ready), [`deploy_returned`](#deploy_returned), [`already_in_review`](#already_in_review), [`app_needs_extended_scope`](#app_needs_extended_scope)
+  - Envío a revisión: [`confirm_required`](#confirm_required), [`deploy_not_found`](#deploy_not_found), [`deploy_not_ready`](#deploy_not_ready), [`publish_needs_person`](#publish_needs_person), [`publish_consent_required`](#publish_consent_required), [`publish_permission_required`](#publish_permission_required), [`publish_not_available`](#publish_not_available), [`builder_connection_required`](#builder_connection_required), [`deploy_returned`](#deploy_returned), [`already_in_review`](#already_in_review), [`app_needs_extended_scope`](#app_needs_extended_scope)
 
 Va en la raíz del paquete. Es un JSON sin comentarios. Un campo que no está en esta página es un error.
 
@@ -158,11 +158,11 @@ Va en la raíz del paquete. Es un JSON sin comentarios. Un campo que no está en
 
 - Hasta 30 tipos y 60 campos por tipo. Por tipo, `index` en 4 de texto (`text`, `select`, `boolean`, `ref`), 4 de número y 2 de fecha. Ponlo solo donde filtras, ordenas o sumas: cada uno hace más lenta la escritura.
 - `access`: con `team`, lo ven todas las personas de la cuenta que usan la app. Con `owner`, solo quien lo creó, y lo exige la base: «mis tareas», «mis borradores». Pasar de `team` a `owner` hace privado lo ya guardado; si una persona tenía dos registros con la misma `key`, el más nuevo la pierde.
-- `access: "customer"`, con `customer`: el equipo ve todo y cada cliente final, solo lo suyo. `can` dice qué puede hacer (`read`, `create`, `update`); `write`, los únicos campos que escribe; `hide`, los que nunca ve. Es lo máximo: el dueño elige en Met qué abre. Se habilita por cuenta; si no, `not_available`.
+- `access: "customer"`, con `customer`: el equipo ve todo y cada cliente final, solo lo suyo. `can` dice qué puede hacer (`read`, `create`, `update`); `write`, los únicos campos que escribe; `hide`, los que nunca ve. Es lo máximo: el dueño elige en Met qué abre. Se habilita por cuenta; si no, `not_available`. Con ejemplo y cómo se prueba: [para-tus-clientes.md](para-tus-clientes.md).
 - Un cliente final solo tiene `schema.get`, `me.get`, `records.query`, `records.find`, `records.insert` y `records.update`. Al cambiar manda solo sus campos; los demás quedan como estaban. Su `key` es suya: dos clientes pueden usar la misma.
 - `key.shared: true`, en un tipo de clientes: la clave es una para todos. Para lo que se reparte, como una silla o una hora: el segundo recibe `key_taken`, sin saber de quién es. El dueño lo lee antes de abrirla.
 - Para guardarle algo a un cliente, el equipo manda `for_contact` (el id de su contacto) en `records.insert` o en cada `insert` de `records.batch`, y lo encuentra con `for_contact` en `records.query`. Pide `contacts.list` y un tipo `customer`. Guardarle algo no lo invita: entra cuando el dueño le crea el enlace. Un cliente final no manda ni recibe ese campo.
-- `public`, en un tipo `team`: lo que la app ofrece para una página que cualquiera ve sin entrar y que Google puede encontrar. Sirve para cursos, horarios, precios o un menú. `title` (obligatorio), `date`, `price` con `currency`, `text`, `show` (hasta 6 campos más) y `only` (qué opciones de un `select` se muestran). El dueño marca en Met, campo por campo, y la publica él. Se habilita por cuenta; si no, `not_available`.
+- `public`, en un tipo `team`: lo que la app ofrece para una página que cualquiera ve sin entrar y que Google puede encontrar. Sirve para cursos, horarios, precios o un menú. `title` (obligatorio), `date`, `price` con `currency`, `text`, `show` (hasta 6 campos más) y `only` (qué opciones de un `select` se muestran). El dueño marca en Met, campo por campo, y la publica él. Se habilita por cuenta; si no, `not_available`. Ejemplo: [para-tus-clientes.md](para-tus-clientes.md#5-una-página-que-se-ve-sin-entrar-opcional).
 - En `public` no pongas personas: un campo `file`, `ref` o `json`, o uno que se llame como cliente, alumno, profesor, teléfono, correo, dirección o nota, no se muestra. Cuentan la clave y la etiqueta. Un tipo que habla de personas no se muestra completo, ni su `nombre`: el que se llama `profesores`, `empleados`, `equipo`, `reserva`, `cita` o `pedido`, o el que tiene un campo de un cliente, un teléfono o un correo. Separa lo público en su propio tipo.
 - Si una versión nueva cambia `public`, o la clase o la etiqueta de un campo que nombra, ese tipo deja de verse hasta que el dueño publique otra vez: avísale.
 - La página la arma Meteor con esos datos: no trae el diseño ni el código de la app. No la repitas en la app.
@@ -409,6 +409,26 @@ No hay una versión con ese `deploy_id` en la app. **Qué hacer:** Busca el `dep
 #### deploy_not_ready
 
 La versión no terminó de subir o falló. **Qué hacer:** Mira `met_app_status`. Si falló, sube una nueva.
+
+#### publish_needs_person
+
+Esa versión la tiene que aprobar una persona. No cambió nada. **Qué hacer:** Envíala con `met_app_submit` y dile por qué: el mensaje trae los motivos.
+
+#### publish_consent_required
+
+La conexión es de antes de que se pudiera publicar así. **Qué hacer:** Pídele que vuelva a conectar `meteor-apps` y lo acepte en la pantalla de Meteor.
+
+#### publish_permission_required
+
+La persona no tiene «Publicar sitios» en la cuenta real. **Qué hacer:** Se lo da quien administra la cuenta.
+
+#### publish_not_available
+
+En esa cuenta no se publica desde aquí. **Qué hacer:** Usa `met_app_submit`.
+
+#### builder_connection_required
+
+Solo se publica con la conexión de `meteor-apps`, a nombre de la persona. **Qué hacer:** No uses otra llave ni otra sesión.
 
 #### deploy_returned
 

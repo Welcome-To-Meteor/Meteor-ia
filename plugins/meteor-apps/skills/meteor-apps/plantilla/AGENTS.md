@@ -20,7 +20,7 @@ Es HTML, CSS y JavaScript ya construidos, en un marco cerrado y sin servidor. Lo
 |---|---|
 | `npm run tipos` | Cada vez que cambies `data`, `flows` o el mapa |
 | `npm run datos -- --otra-vez` | Cuando cambien los campos |
-| `npm run probar` | Antes de subir. Construye, revisa y la abre en ocho situaciones. Mira `meteor/fotos/` |
+| `npm run probar` | Antes de subir. Construye, revisa y la abre en cada situación. Mira `meteor/fotos/` |
 | `npm run marca -- --sistemas` | Ver los sistemas de diseño |
 | `npm run donde -- <archivo> <línea> <columna>` | Para saber qué línea tuya es la de un fallo |
 | `npm run ver` | Usarla en el navegador, en el mismo marco |
@@ -52,7 +52,7 @@ await call('records.update', { id, version, data: { ...registro.data, estado: 'c
 - **Que un saldo no se dañe:** un registro por producto y `records.update` con la `version` leída. Con `version_conflict`, vuelve a leer y calcula otra vez.
 - **Varios cambios juntos:** `records.batch`, hasta 25, todos o ninguno. Pide también el permiso de cada uno.
 - **Totales:** `records.aggregate` con `measures: JSON.stringify([['count'], ['sum', 'precio']])` y, si quieres, `group_by`. Cada fila es `{ group, values: { count, sum_precio } }`. 30 por minuto: todas las medidas en una llamada.
-- **`access`:** `team` lo ve toda persona que usa la app; `owner`, solo quien lo creó. Esconder en la pantalla no protege.
+- **`access`:** `team`, el equipo; `owner`, quien lo creó; `customer`, cada cliente lo suyo (`referencia/para-tus-clientes.md`). Esconder en la pantalla no protege.
 
 ## Colecciones, flujos y archivos
 

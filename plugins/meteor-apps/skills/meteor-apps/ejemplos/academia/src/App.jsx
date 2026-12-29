@@ -77,7 +77,7 @@ function Academia() {
     return algo;
   });
   const pendiente = pendientes.find((n) => n.id === decide) ?? null;
-  const ver = (/** @type {Need} */ n) => { setAbierta(null); setDecide(n.id); };
+  const ver = (/** @type {Need} */ n) => { setSeccion('dia'); setAbierta(null); setDecide(n.id); };
 
   const revisar = (/** @type {import('./academia.js').Clase} */ c) => hacer(async () => ({ pending: 'Todavía no han respondido.', approved: `${c.data.nombre} quedó cancelada.`, rejected: 'No lo aprobaron: la clase sigue.', expired: 'La solicitud venció: la clase sigue.' })[await academia.revisarCancelacion(c)]);
   const marcar = (/** @type {DayEvent} */ e, /** @type {string | number} */ contacto) => {

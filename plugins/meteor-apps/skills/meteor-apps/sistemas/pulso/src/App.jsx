@@ -38,7 +38,7 @@ function Academia() {
     setDecide(null);
     return run(async () => ({ done: si ? `${n.yes}: anotado.` : 'Anotado. Sigue pendiente de cómo avance.', undo: async () => setPendientes(antes) }));
   };
-  const ver = (/** @type {(typeof NEEDS)[number]} */ n) => { setAbierta(null); setDecide(n); };
+  const ver = (/** @type {(typeof NEEDS)[number]} */ n) => { setSeccion('dia'); setPersona(null); setAbierta(null); setDecide(n); };
 
   const ya = clases.filter((c) => c.start <= AHORA && c.end > AHORA);
   const adentro = ya.flatMap((c) => c.people);

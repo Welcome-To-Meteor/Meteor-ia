@@ -1,0 +1,33 @@
+/* Lo propio de esta plataforma. Lo demás ya viene en `pulso/` y en `kit/`. */
+.cabeza { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.cabeza > .fr { flex: 1 1 420px; }
+.dias { display: flex; align-items: center; gap: 4px; }
+.dias b { min-width: 9.5em; font-weight: 600; text-align: center; }
+.dias b::first-letter { text-transform: uppercase; }
+.hoja { display: grid; gap: 18px; }
+.hoja h2 { font-size: 24px; }
+.hoja > .k-actions .m-btn { flex: 1 1 auto; }
+.horas { display: flex; flex-wrap: wrap; gap: 8px; }
+.material { width: 100%; border-radius: 16px; }
+@media (max-width: 819px) {
+  .cabeza { gap: 12px; }
+  .cabeza > .fr { flex-basis: 100%; }
+  .cabeza > .k-actions { width: 100%; }
+  .dias { flex: 1 0 100%; }
+  .dias b { flex: 1; }
+}
+
+/* La pantalla del alumno: una columna, pensada para el celular. */
+.mis { display: grid; gap: 20px; max-width: 560px; margin: 0 auto; padding: 24px 16px calc(32px + env(safe-area-inset-bottom)); }
+.mis h1 { font-size: 30px; }
+.mis-titulo { margin-bottom: 8px; font-size: 18px; }
+.mis-lista { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.mis-clase { display: grid; gap: 4px; justify-items: start; padding: 18px; border-radius: 24px; background: color-mix(in srgb, var(--h, var(--tinta3)) 16%, var(--fondo)); overflow-wrap: anywhere; }
+.mis-clase h2 { font-size: 20px; }
+.mis-dia { font-weight: 600; }
+.mis-dia::first-letter { text-transform: uppercase; }
+.mis-cancelada { background: var(--fila); }
+.mis-cancelada h2 { text-decoration: line-through; }
+/* Sobre el color de la tarjeta, el botón sin escoger va en blanco. */
+.mis-botones .m-btn-secondary { background: var(--fondo); }
+.mis-botones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin-top: 10px; }

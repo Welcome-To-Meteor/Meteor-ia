@@ -61,8 +61,8 @@ const sinFecha = (/** @type {any} */ v) => v === null || v === undefined || v ==
 const enFecha = (/** @type {string} */ dia) => new Date(`${dia}T00:00:00`);
 /** «24 dic 2026»; vacío si no hay fecha. @param {string | number | Date | null | undefined} v @param {Intl.DateTimeFormatOptions} [o] */
 export const formatDate = (v, o = { day: 'numeric', month: 'short', year: 'numeric' }) => (sinFecha(v) ? '' : enFecha(dayOf(/** @type {string} */ (v))).toLocaleDateString(lang(), o));
-/** «15:30»; vacío si no hay fecha. @param {string | number | Date | null | undefined} v */
-export const formatTime = (v) => (sinFecha(v) ? '' : new Date(/** @type {string} */ (v)).toLocaleTimeString(lang(), { hour: 'numeric', minute: '2-digit' }));
+/** «3:30 p. m.», igual que las páginas de Meteor; vacío si no hay fecha. @param {string | number | Date | null | undefined} v */
+export const formatTime = (v) => (sinFecha(v) ? '' : new Date(/** @type {string} */ (v)).toLocaleTimeString(lang() === 'en' ? 'en' : 'es-CO', { hour: 'numeric', minute: '2-digit' }));
 
 /* ---------- La plataforma, la página y la carga ---------- */
 

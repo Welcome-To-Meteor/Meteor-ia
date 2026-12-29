@@ -41,6 +41,8 @@ const estado = (/** @type {DayEvent} */ e, /** @type {number} */ now) => (e.end 
  */
 export function PulsoFrame({ brand, sections, section, onSection, time, needs = [], onNeed, onSearch, children }) {
   const ancho = useMedia('(min-width: 820px)');
+  const [todas, setTodas] = useState(false);
+  if (todas && needs.length === 0) setTodas(false);
   const marca = <span className="marca">{brand.logo ? <img src={brand.logo} alt={brand.nombre} /> : <><i />{brand.nombre}</>}</span>;
   const [a, ...resto] = sections;
   const boton = (/** @type {typeof a} */ s) => <button key={s.id} type="button" aria-label={s.label} aria-current={s.id === section ? 'page' : undefined} onClick={() => onSection(s.id)}><Icon name={s.icon} size={22} /></button>;
@@ -63,11 +65,18 @@ export function PulsoFrame({ brand, sections, section, onSection, time, needs = 
       {children}
       <nav className="mnav" aria-label="Secciones">
         {boton(a)}
-        <button type="button" className="deci" disabled={needs.length === 0} onClick={() => needs[0] && onNeed?.(needs[0])}>
-          {needs.length ? <><AvatarStack people={needs.map((n) => n.who)} max={3} /><span>{needs.length === 1 ? 'Una cosa te necesita' : `${needs.length} te necesitan`}</span></> : <><Icon name="check" /><span>Nada pendiente</span></>}
+        <button type="button" className="deci" disabled={needs.length === 0} onClick={() => (needs.length > 1 ? setTodas(true) : needs[0] && onNeed?.(needs[0]))}>
+          {needs.length ? <><AvatarStack people={needs.map((n) => n.who)} max={resto.length > 1 ? 2 : 3} /><span>{needs.length === 1 ? 'Una cosa te necesita' : `${needs.length} te necesitan`}</span></> : <><Icon name="check" /><span>Nada pendiente</span></>}
         </button>
         {resto.map(boton)}
       </nav>
+      {/* Con varias se escoge: abrir siempre la primera dejaba las demás sin alcance. */}
+      <Sheet open={todas && needs.length > 0} onClose={() => setTodas(false)} label="Te necesitan">
+        <div className="nec">
+          <h2>Te necesitan</h2>
+          {needs.map((n) => <button key={n.id} type="button" onClick={() => { setTodas(false); onNeed?.(n); }}><Avatar who={n.who} size={36} /><span>{n.label}</span></button>)}
+        </div>
+      </Sheet>
     </div>
   );
 }

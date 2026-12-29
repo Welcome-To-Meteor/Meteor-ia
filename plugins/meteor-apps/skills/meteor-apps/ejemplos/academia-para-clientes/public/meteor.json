@@ -1,0 +1,194 @@
+{
+  "manifest_version": 1,
+  "id": "academia-de-ejemplo",
+  "name": "Academia",
+  "description": "El día de una academia, y cada alumno ve sus clases, dice si viene y pide otra.",
+  "entry": "index.html",
+  "permissions": [
+    { "operation": "records.query", "reason": "Mostrar las clases del día y quién va a cada una." },
+    { "operation": "records.insert", "reason": "Crear una clase, ocupar un cupo sin pasarse y guardar un precio." },
+    { "operation": "records.update", "reason": "Tomar lista, cambiar una clase o un precio." },
+    { "operation": "records.delete", "reason": "Quitar a alguien de una clase, y borrar una clase vacía o un precio." },
+    { "operation": "contacts.list", "reason": "Mostrar el nombre de cada alumno. La app guarda solo su número de contacto." },
+    { "operation": "records.batch", "reason": "Mostrarle a cada alumno sus clases, todas de una vez." },
+    { "operation": "me.get", "reason": "Saber si la abrió alguien del equipo o un alumno, sin saber quién es." }
+  ],
+  "data": {
+    "schema_version": 1,
+    "types": {
+      "clase": {
+        "label": "Próximas clases",
+        "access": "team",
+        "public": {
+          "title": "nombre",
+          "date": "inicio",
+          "show": ["cupo"],
+          "only": {
+            "estado": ["programada"]
+          }
+        },
+        "key": { "required": true, "hint": "salon|inicio" },
+        "fields": {
+          "nombre": { "type": "text", "required": true, "max": 60 },
+          "salon": {
+            "type": "select",
+            "required": true,
+            "options": ["clara", "bravo", "cabina", "ensamble"],
+            "index": true
+          },
+          "inicio": { "type": "datetime", "required": true, "index": true },
+          "fin": { "type": "datetime", "required": true },
+          "cupo": { "type": "number", "required": true, "min": 1, "max": 30 },
+          "profesor": { "type": "text", "max": 60 },
+          "estado": {
+            "type": "select",
+            "required": true,
+            "options": ["programada", "por_aprobar", "cancelada"],
+            "index": true
+          },
+          "solicitud": { "type": "text", "max": 60 },
+          "solicitudes": { "type": "number", "min": 0 },
+          "material": { "type": "file" }
+        }
+      },
+      "puesto": {
+        "label": "Puesto en una clase",
+        "access": "team",
+        "key": { "required": true, "hint": "clase|numero" },
+        "fields": {
+          "clase": { "type": "ref", "to": "clase", "required": true, "index": true },
+          "contacto": { "type": "number", "required": true, "min": 1, "index": true },
+          "dia": { "type": "date", "required": true, "index": true },
+          "asistencia": {
+            "type": "select",
+            "required": true,
+            "options": ["sin_confirmar", "viene", "llego", "falto"],
+            "index": true
+          }
+        }
+      },
+      "alumno": {
+        "label": "Retrato de un alumno",
+        "access": "team",
+        "key": { "required": true, "hint": "contacto" },
+        "fields": {
+          "contacto": { "type": "number", "required": true, "min": 1, "index": true },
+          "retrato": { "type": "number", "required": true, "min": 0 }
+        }
+      },
+      "plan": {
+        "label": "Precios",
+        "access": "team",
+        "public": { "title": "nombre", "price": "valor", "currency": "COP", "text": "detalle" },
+        "fields": {
+          "nombre": { "type": "text", "required": true, "max": 60 },
+          "valor": { "type": "number", "required": true, "min": 0 },
+          "detalle": { "type": "text", "max": 160 }
+        }
+      },
+      "mi_clase": {
+        "label": "Mis clases",
+        "access": "customer",
+        "customer": {
+          "can": ["read", "update"],
+          "write": ["respuesta"],
+          "hide": ["clase"]
+        },
+        "key": { "required": true, "hint": "número de la clase" },
+        "fields": {
+          "clase": { "type": "ref", "to": "clase", "index": true },
+          "nombre": { "type": "text", "required": true, "max": 60 },
+          "salon": { "type": "text", "max": 40 },
+          "inicio": { "type": "datetime", "required": true, "index": true },
+          "fin": { "type": "datetime", "required": true },
+          "estado": {
+            "type": "select",
+            "required": true,
+            "options": ["programada", "cancelada"]
+          },
+          "respuesta": {
+            "type": "select",
+            "options": ["voy", "no_puedo"]
+          }
+        }
+      },
+      "pedido": {
+        "label": "Lo que pides",
+        "access": "customer",
+        "customer": {
+          "can": ["read", "create"],
+          "write": ["que", "dia"]
+        },
+        "fields": {
+          "que": { "type": "text", "required": true, "max": 160 },
+          "dia": { "type": "date" },
+          "estado": {
+            "type": "select",
+            "options": ["listo", "no_hay"],
+            "index": true
+          }
+        }
+      }
+    }
+  },
+  "actions": [
+    {
+      "name": "profe-tarde",
+      "use": "team.notify",
+      "reason": "Avisarle al equipo que una clase empieza tarde.",
+      "input": {
+        "salon": {
+          "type": "select",
+          "options": ["clara", "bravo", "cabina", "ensamble"],
+          "required": true,
+          "label": "Salón"
+        },
+        "hora": { "type": "datetime", "required": true, "label": "Clase de las" },
+        "minutos": { "type": "number", "required": true, "label": "Minutos tarde" }
+      }
+    },
+    {
+      "name": "cancelar-clase",
+      "use": "approvals.request",
+      "reason": "Pedirle a quien dirige que apruebe cancelar una clase.",
+      "input": {
+        "salon": {
+          "type": "select",
+          "options": ["clara", "bravo", "cabina", "ensamble"],
+          "required": true,
+          "label": "Salón"
+        },
+        "hora": { "type": "datetime", "required": true, "label": "Clase de las" },
+        "alumnos": { "type": "number", "required": true, "label": "Alumnos inscritos" }
+      }
+    },
+    {
+      "name": "ver-aprobacion",
+      "use": "approvals.get",
+      "reason": "Saber si ya respondieron.",
+      "input": {
+        "request_id": { "type": "text", "required": true }
+      }
+    },
+    {
+      "name": "horas-libres",
+      "use": "bookings.slots",
+      "reason": "Mostrar las horas libres para una clase de prueba.",
+      "input": {
+        "from": { "type": "date", "required": true }
+      }
+    },
+    {
+      "name": "clase-de-prueba",
+      "use": "bookings.create",
+      "reason": "Agendarle una clase de prueba a un cliente.",
+      "input": {
+        "contact_id": { "type": "number", "required": true },
+        "starts_at": { "type": "datetime", "required": true }
+      }
+    }
+  ],
+  "surfaces": {
+    "menu": { "label": "Academia" }
+  }
+}
