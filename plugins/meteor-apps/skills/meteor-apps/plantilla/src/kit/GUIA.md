@@ -72,12 +72,14 @@ function Citas() {
 |---|---|
 | Botón | `<Button onClick={guardar} busy={busy}>Guardar</Button>`. `variant`: `primary` (uno por pantalla), `secondary`, `ghost`, `danger`. `size="sm"` en filas |
 | Campos | `<Fields label="Nueva cita" onSubmit={guardar}>…</Fields>`: van en fila, y en el celular uno debajo del otro. Enter envía |
-| Texto, número, fecha, hora | `<Input label="Día" type="date" value={dia} onChange={(e) => setDia(e.target.value)} error={falta ? 'Elige el día.' : undefined} />`. También `Textarea` |
+| Texto, número, fecha, hora | `<Input label="Día" type="date" value={dia} onChange={(e) => setDia(e.target.value)} error={falta ? 'Elige el día.' : undefined} />`. También `Textarea`. Fecha y hora juntas: `type="datetime-local"`. En el celular abre el selector del aparato: no dibujes uno |
 | Elegir uno | `<Select label="Sede" value={sede} onChange={setSede} options={[{ value: 'n', label: 'Norte' }]} />`. Con más de cinco trae buscador. `placeholder` deja volver a «ninguna» |
 | Sí o no | `<Checkbox label="Pagada" checked={pagada} onChange={setPagada} />` |
 | Tabla | Abajo |
 | Lista corta | `<List items={filas} title={(x) => x.data.nombre} detail={(x) => x.data.notas} action={(x) => <Button size="sm">Ver</Button>} />` |
 | Calendario | Abajo |
+| Repartir casos por un número | Abajo, en Puntos |
+| Crear varias cosas desde una pantalla | `<CreateMenu label="Crear" options={[{ id: 'cita', label: 'Cita', detail: 'Con día y hora', icon: 'calendar', run: abrirCita }]} />`, de `vivo.jsx`: un solo «+», de dos a ocho opciones. Con una sola cosa, un `Button` |
 | Algo que se abre encima | `<Sheet open={…} onClose={…} label="Nueva clase">…</Sheet>`, de `vivo.jsx`: hoja en el celular, ventana en el computador |
 | Personas | `<Avatar who={{ name, photo, look }} />` y `<AvatarStack people={…} />`, de `vivo.jsx`. Sin foto, iniciales |
 | Buscar o hacer, con ⌘K | `<CommandPalette open={…} onOpen={…} commands={[{ id, label, run }]} placeholder="…" />`, de `vivo.jsx` |
@@ -108,6 +110,15 @@ const citas = useLoad(async () => (mes.from ? listar(mes) : { data: [] }), [mes]
 ```
 
 El mes y, al lado, lo del día elegido por hora. `onMonth` da `{ from, to }`, en ISO, al abrir y al cambiar de mes: es lo que recibe `listar`. No lo pongas dentro de `Load`: en un mes sin nada desaparecería.
+
+## Puntos
+
+```jsx
+<Dots label="Cuánto esperó cada cita" items={citas} value={(c) => c.data.espera} steps={[5, 10, 15, 30]} format={(n) => `${n} min`}
+  title={(c) => c.data.cliente} detail={(c) => formatDate(c.data.inicio)} />
+```
+
+Cada caso es un punto en la columna de su número, y al tocar una columna salen cuáles son. Úsalo cuando un promedio esconde lo importante: esperas, valores, días de atraso. `steps` son los cortes, de dos a cinco para que quepan en el celular. `label` lo oye quien usa lector de pantalla: el título a la vista lo pones tú. Cuenta solo los `items` que le des: si quedan páginas por traer, dilo.
 
 ## Lo tuyo
 

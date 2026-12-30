@@ -1,7 +1,7 @@
 {
   "name": "meteor-apps",
   "displayName": "Apps de Meteor",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Construye aplicaciones completas sobre Meteor: pantallas, datos, colecciones, flujos y Mets. Las deja listas para que el dueño las apruebe.",
   "author": {
     "name": "Meteor",

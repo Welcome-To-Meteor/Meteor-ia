@@ -64,7 +64,7 @@ const r = await window.meteor.flows.run('confirmar-reserva', { reserva: id }, { 
 // r.status: 'ok' con r.output, o 'running': pregunta después con flows.result(r.run_id)
 ```
 
-- **Acciones,** sin armar un flujo: avisar, agendar, aprobar, crear o mover un cliente. `meteor.actions.run(nombre, entrada, { idempotencyKey })`. Las ocho: `referencia/acciones.md` de la skill. Se habilitan por cuenta.
+- **Acciones,** sin armar un flujo: avisar, agendar, aprobar, crear o mover un cliente. `meteor.actions.run(nombre, entrada, { idempotencyKey })`. Cuáles hay y dónde se habilitan: `referencia/acciones.md` de la skill.
 - Los flujos y las fotos también. Una foto o un PDF: `const { ref } = await window.meteor.files.pick({ accept: 'image/*' })`; guarda `ref` en un campo `file`. Para mostrarla, `(await window.meteor.files.open(ref)).dataUrl`.
 
 ## Lo que el marco bloquea

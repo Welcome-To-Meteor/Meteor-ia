@@ -45,9 +45,9 @@ Meteor does not hand one student another student's data, even if the app asks fo
 
 ## 3 · Test it and approve it
 
-1. In the test account, open it from the company menu. Create a class and enroll a made-up contact.
+1. Once Claude tells you what data it asks for, tell it to send the app for review. Switch to the test account, activate it under **Company › Apps in review** and open it from the menu. Create a class and enroll a made-up contact.
 2. At the top you will see that students cannot see the latest changes. Tap it and show them. It covers the day you are looking at: if you changed three days, do it on each one. **Until you do, the student does not see the change.** They get no message. It is a button in the app: if Claude gave it another name, ask which one.
-3. Tell Claude to send it for review. In your company's account, go to **Apps in review**, read what data it asks for, then approve and activate it.
+3. If everything looks right, switch to your company's account. Go to **Company › Apps in review**, read what data it asks for, then approve and activate it.
 
 Approving it does **not** open it to your customers.
 
@@ -70,6 +70,8 @@ In **Apps in review**, next to the app, tap **Customers**.
 | **Also on their own, if they are already your contacts** | The usual choice, and the right one if they come back every week. They type their email and get a code. They stay in for up to 30 days, or 7 without opening it. It has to be the email in their record |
 | **Also on their own, and anyone can sign in** | To welcome new people. Each one becomes your contact, up to 100 a day. Only the account owner can choose this |
 
+**Where do they type their email?** At your app's address, the same one for all your customers. It contains `metapps.app`, or it is your own domain if you connect it in step 6. In your company's account, once you choose one of the last two options, it appears below “How they sign in” with a “Copy address” button. Do not use the address Claude gives you: that one belongs to the test account, and it is different.
+
 The code is always requested on a Meteor screen. **Your app never asks for emails, passwords or codes.** If Claude suggests a password sign-in, say no.
 
 **Try it yourself:** create a contact with an email of yours, enroll it in a class, show the change to students and sign in from your phone. Say you are coming, ask for a class and check that your team sees both. Only then tell your customers.
@@ -84,11 +86,17 @@ Approve the new version and tap **Public page**.
 2. Write the title and tap “See how it looks”. Check it under “This is what a stranger will see”: no text should include a person's name, such as “Ana's class”.
 3. Tap “Publish exactly this”. The account owner does it the first time and whenever you change what is shown.
 
+The page lives at your app's address, without `/__meteor/cliente/`, with a button for your customers to sign in, if they use codes. It does not use your app's design: Meteor builds it.
+
 The texts Meteor adds to that page, such as dates and buttons, come out in Spanish.
 
 ## 6 · Use your domain (optional)
 
-Tap **Use my domain** and enter, for example, `classes.yourcompany.com`. Tap “Continue”, copy the two records to the place where you bought the domain and tap “Verify”. The security lock usually takes a few minutes. Do not delete either one: if one is missing, the app stops opening there. Can anyone sign in, or do people use codes? Write to Support before connecting it: your domain has to be added to the anti-robot check, and without that new people cannot sign in there.
+Your domain opens everything in one place: visitors see the public page, if you published it, and your customers sign in right there.
+
+**Do they use codes?** Before connecting it, write to Support and wait for their answer: your domain has to be added to the anti-robot check. Without that, if anyone can sign in, nobody gets the code, not even your existing customers. If only your contacts can sign in, some of them will not be able to ask for it. And the previous address takes them to your domain, so they cannot get in that way either.
+
+Tap **Use my domain** and enter, for example, `classes.yourcompany.com`. Tap “Continue”, copy the two records to the place where you bought the domain and tap “Verify”. The security padlock usually takes a few minutes. Do not delete either one: if one is missing, the app stops opening there.
 
 ## How many customers fit
 

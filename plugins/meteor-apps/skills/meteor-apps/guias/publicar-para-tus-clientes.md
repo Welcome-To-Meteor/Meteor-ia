@@ -45,9 +45,9 @@ Meteor no le entrega a un alumno lo de otro, aunque la app se equivoque y lo pid
 
 ## 3 · Pruébala y apruébala
 
-1. En la cuenta de prueba, ábrela desde Empresa. Crea una clase e inscribe a un contacto inventado.
+1. Cuando Claude te diga qué datos pide, dile que la envíe a revisión. Cámbiate a la cuenta de prueba, actívala en **Empresa › Apps en revisión** y ábrela desde el menú. Crea una clase e inscribe a un contacto inventado.
 2. Arriba sale «Los alumnos no ven los últimos cambios». Tócalo y pulsa «Mostrárselos». Muestra los cambios del día que estás viendo: si cambiaste tres días, tócalo en cada uno. **Hasta que lo haces, el alumno no ve el cambio.** No le llega ningún mensaje. Es un botón de la app: si Claude le puso otro nombre, pregúntale cuál.
-3. Dile a Claude que la envíe a revisión. En la cuenta de tu empresa, entra a **Empresa › Apps en revisión**, lee qué datos pide y pulsa «Aprobar y activar».
+3. Si todo está bien, cámbiate a la cuenta de tu empresa. Entra a **Empresa › Apps en revisión**, lee qué datos pide y pulsa «Aprobar y activar».
 
 Aprobarla **no** la abre a tus clientes.
 
@@ -70,6 +70,8 @@ En **Apps en revisión**, junto a la app, toca **Clientes**.
 | **También solos, si ya son contactos tuyos** | Lo normal, y lo que conviene si vuelven cada semana. Escriben su correo y reciben un código. Siguen adentro hasta 30 días, o 7 sin abrirla. Tiene que ser el correo de su ficha |
 | **También solos, y puede entrar cualquiera** | Para recibir gente nueva. Cada uno queda como contacto tuyo, hasta 100 al día. Solo lo puede escoger el dueño de la cuenta |
 
+**¿Dónde escriben su correo?** En la dirección de tu app, la misma para todos tus clientes. Lleva `metapps.app`, o es tu dominio si lo conectas en el paso 6. En la cuenta de tu empresa, al escoger una de las dos últimas opciones, sale debajo de «Cómo entran» con el botón «Copiar dirección». No uses la dirección que te dé Claude: es la de la cuenta de prueba, y es otra.
+
 El código lo pide siempre una pantalla de Meteor. **Tu app nunca pide correos, claves ni códigos.** Si Claude te propone una entrada con contraseña, dile que no.
 
 **Haz la prueba tú:** crea un contacto con un correo tuyo, inscríbelo en una clase, toca «Mostrárselos» y entra desde tu celular. Di «Voy», pide una clase y mira que las dos cosas le salgan a tu equipo. Solo entonces cuéntales a tus clientes.
@@ -84,9 +86,15 @@ Aprueba la versión nueva y toca **Página pública**.
 2. Escribe el título y toca «Ver cómo queda». Míralo en «Así la verá un desconocido»: que ningún texto diga el nombre de una persona, como «Clase de Ana».
 3. Toca «Publicar esto mismo». Lo hace el dueño de la cuenta la primera vez y cuando cambies qué se muestra.
 
+La página queda en la dirección de tu app, sin `/__meteor/cliente/`, con un botón para que tus clientes entren, si entran con código. No tiene el diseño de tu app: la arma Meteor.
+
 ## 6 · Usa tu dominio (opcional)
 
-Toca **Usar mi dominio** y escribe, por ejemplo, `clases.tuempresa.com`. Toca «Continuar», copia los dos registros donde compraste el dominio y toca «Verificar». El candado de seguridad suele tardar unos minutos. No borres ninguno de los dos: si falta uno, la app deja de abrir ahí. ¿Entra cualquiera, o con código? Escríbele a Soporte antes de conectarlo: hay que sumar tu dominio a la prueba contra robots, y sin eso la gente nueva no puede entrar por ahí.
+Tu dominio abre todo en un solo lugar: quien llega ve la página pública, si la publicaste, y tus clientes entran por ahí mismo.
+
+**¿Entran con código?** Antes de conectarlo, escríbele a Soporte y espera su respuesta: hay que sumar tu dominio a la prueba contra robots. Sin eso, si puede entrar cualquiera, nadie recibe el código, tampoco tus clientes de siempre. Si entran solo tus contactos, algunos se quedan sin poder pedirlo. Y la dirección anterior los lleva a tu dominio, así que tampoco entran por ahí.
+
+Toca **Usar mi dominio** y escribe, por ejemplo, `clases.tuempresa.com`. Toca «Continuar», copia los dos registros donde compraste el dominio y toca «Verificar». El candado de seguridad suele tardar unos minutos. No borres ninguno de los dos: si falta uno, la app deja de abrir ahí.
 
 ## Cuántos clientes caben
 

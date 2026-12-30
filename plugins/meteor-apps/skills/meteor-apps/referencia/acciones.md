@@ -373,7 +373,7 @@ const { output } = await window.meteor.actions.run('resumir-pedido', { text: ped
 | `code` | Qué pasa |
 |---|---|
 | `action_text_not_allowed` | Falta ese permiso |
-| `ai_quota_exceeded` | La app llegó a su tope de hoy: vuelve mañana |
+| `ai_quota_exceeded` | La app llegó a su tope de hoy, que se renueva a la medianoche de la empresa, o su tope está en 0 y no vuelve hasta que lo suban. El código es el mismo: di que por ahora no está disponible, sin prometer cuándo vuelve |
 | `ai_limit_not_set` | La cuenta todavía no tiene un tope de gasto para sus apps |
 | `energy_depleted` | La empresa se quedó sin Energía |
 | `ai_timeout` | Está tardando: reintenta con un botón y la misma llave |
@@ -406,7 +406,7 @@ const { output } = await window.meteor.actions.run('tipo-de-mensaje', { text: me
 | `code` | Qué pasa |
 |---|---|
 | `action_text_not_allowed` | Falta ese permiso |
-| `ai_quota_exceeded` | La app llegó a su tope de hoy: vuelve mañana |
+| `ai_quota_exceeded` | La app llegó a su tope de hoy, que se renueva a la medianoche de la empresa, o su tope está en 0 y no vuelve hasta que lo suban. El código es el mismo: di que por ahora no está disponible, sin prometer cuándo vuelve |
 | `energy_depleted` | La empresa se quedó sin Energía |
 | `ai_timeout` | Está tardando: reintenta con un botón y la misma llave |
 
@@ -438,7 +438,7 @@ const { output } = await window.meteor.actions.run('preguntar', { question: '¿H
 |---|---|
 | `met_not_available` | Ese Met ya no está activo, o la cuenta no lo deja responder |
 | `action_text_not_allowed` | Falta ese permiso |
-| `ai_quota_exceeded` | La app llegó a su tope de hoy: vuelve mañana |
+| `ai_quota_exceeded` | La app llegó a su tope de hoy, que se renueva a la medianoche de la empresa, o su tope está en 0 y no vuelve hasta que lo suban. El código es el mismo: di que por ahora no está disponible, sin prometer cuándo vuelve |
 | `energy_depleted` | La empresa se quedó sin Energía |
 | `ai_timeout` | Está tardando: reintenta con un botón y la misma llave |
 

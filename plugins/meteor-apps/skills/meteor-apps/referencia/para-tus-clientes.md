@@ -97,6 +97,7 @@ En la clase: `"public": { "title": "nombre", "date": "inicio", "show": ["cupo"],
 - **Qué marcar al abrirla.** Al marcar un tipo, Meteor ofrece solo mirar: que el cliente escriba se marca aparte, campo por campo, y ahí salen con su nombre en la app. Escríbele la lista. En la academia: «Mis clases», con «Pueden cambiar los suyos» y «Lo escribe» en `respuesta`; «Lo que pides», con «Pueden crear uno nuevo» y «Lo escribe» en `que` y `dia`.
 - **Qué marcar en la página pública.** Al marcar un tipo entran solo `title` y `date`: el precio y el texto se marcan aparte. En la academia: `valor` y `detalle` en «Precios», y `cupo` en las clases, que es el total de puestos, no los libres.
 - Al aprobar una versión nueva, los clientes la reciben: que la pruebe antes. Un tipo o un campo nuevo no lo ven hasta que la persona lo marque en «Clientes» y guarde. Si Meteor no la pudo revisar completa, nadie entra hasta que la mire y guarde.
+- **La dirección.** La de `met_app_status` es la de la cuenta de prueba; la de la cuenta real es otra. No se la des para sus clientes: la guía dice cómo verla.
 - Entrar con un código al correo se habilita aparte. Sin eso no sale «Cómo entran», y cada cliente entra con el enlace de su ficha.
 - **Cuánto dura el acceso.** Con enlace, 72 horas si el dueño no lo cambia, y se corta tras un día sin uso. Con código, hasta 30 días, o 7 sin uso. Si vuelven cada semana, recomiéndale el código.
 - A un cliente no se le avisa nada solo, y no puede adjuntar archivos, correr flujos ni pedir acciones.

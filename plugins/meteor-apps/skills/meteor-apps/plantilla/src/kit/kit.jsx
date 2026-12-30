@@ -16,7 +16,7 @@ const cx = (/** @type {(string | false | null | undefined)[]} */ ...c) => c.filt
 const TEXTOS = {
   es: {
     cargando: 'Cargando…', menu: 'Menú', reintentar: 'Reintentar', cancelar: 'Cancelar', confirmar: 'Confirmar', cerrar: 'Cerrar', deshacer: 'Deshacer', mas: 'Cargar más', ordenar: 'Ordenar por', sinOrden: 'Sin ordenar', buscar: 'Escribe para buscar',
-    nada: 'Nada con ese nombre', vacio: 'Todavía no hay nada aquí', nadaEseDia: 'Nada para este día', anterior: 'Mes anterior', siguiente: 'Mes siguiente', hoy: 'Hoy', eventos: 'en la agenda', acciones: 'Acciones', error: 'No pudimos traer los datos',
+    nada: 'Nada con ese nombre', de: 'de', a: 'a', menosDe: 'menos de', oMas: 'o más', sinDato: 'sin ese dato', cadaPunto: 'Cada punto son', tocaTramo: 'Toca una columna para ver cuáles son.', vacio: 'Todavía no hay nada aquí', nadaEseDia: 'Nada para este día', anterior: 'Mes anterior', siguiente: 'Mes siguiente', hoy: 'Hoy', eventos: 'en la agenda', acciones: 'Acciones', error: 'No pudimos traer los datos',
     timeout: 'No pudimos conectar con Meteor. Cierra la app y ábrela de nuevo desde Meteor.', network_error: 'No hay conexión. Revisa tu internet e inténtalo de nuevo.', guardarSinRed: 'No hay conexión. Si estabas guardando, mira si quedó antes de repetirlo.', subscription_required: 'Tu cuenta no puede usar la app por ahora. Meteor te explica por qué.', operation_not_granted: 'Esta acción no está disponible para ti en Meteor.',
     version_conflict: 'Otra persona lo cambió antes. Míralo de nuevo y vuelve a intentarlo.', key_taken: 'Otra persona lo guardó primero.', rate_limited: 'Vas muy rápido. Espera un momento.', quota_exceeded: 'La app llenó su espacio en esta cuenta.',
     record_invalid: 'Revisa los datos: hay un campo que no sirve así.', flow_not_linked: 'Quien administra las apps tiene que enlazar este flujo en Meteor.',
@@ -26,7 +26,7 @@ const TEXTOS = {
   },
   en: {
     cargando: 'Loading…', menu: 'Menu', reintentar: 'Try again', cancelar: 'Cancel', confirmar: 'Confirm', cerrar: 'Close', deshacer: 'Undo', mas: 'Load more', ordenar: 'Sort by', sinOrden: 'Not sorted', buscar: 'Type to search',
-    nada: 'Nothing with that name', vacio: 'Nothing here yet', nadaEseDia: 'Nothing on this day', anterior: 'Previous month', siguiente: 'Next month', hoy: 'Today', eventos: 'scheduled', acciones: 'Actions', error: 'We could not load the data',
+    nada: 'Nothing with that name', de: 'of', a: 'to', menosDe: 'under', oMas: 'or more', sinDato: 'without that value', cadaPunto: 'Each dot is', tocaTramo: 'Tap a column to see which ones.', vacio: 'Nothing here yet', nadaEseDia: 'Nothing on this day', anterior: 'Previous month', siguiente: 'Next month', hoy: 'Today', eventos: 'scheduled', acciones: 'Actions', error: 'We could not load the data',
     timeout: 'We could not connect to Meteor. Close the app and open it again from Meteor.', network_error: 'No connection. Check your internet and try again.', guardarSinRed: 'No connection. If you were saving, check whether it was saved before repeating it.', subscription_required: 'Your account cannot use the app for now. Meteor explains why.', operation_not_granted: 'This action is not available to you in Meteor.',
     version_conflict: 'Someone else changed it first. Look again and retry.', key_taken: 'Someone else saved it first.', rate_limited: 'Too fast. Wait a moment.', quota_exceeded: 'The app ran out of space in this account.',
     record_invalid: 'Check the data: one field is not valid.', flow_not_linked: 'Whoever manages the apps has to link this flow in Meteor.',
@@ -591,6 +591,71 @@ export function Calendar({ events, day, onDay, onMonth, action }) {
           <List items={delDia} title={(e) => e.title} detail={(e) => <>{!SOLO_DIA.test(e.start) && formatTime(e.start)}{!SOLO_DIA.test(e.start) && e.detail && ' · '}{e.detail}</>} action={action} />
         )}
       </section>
+    </div>
+  );
+}
+
+/* ---------- Puntos ---------- */
+
+const ALTO_PUNTOS = 160;
+const DE_A = 20;
+
+/**
+ * Cada caso es un punto, repartidos por un número (minutos de espera, valor, días). Se toca una columna y salen cuáles son.
+ * `steps` son los cortes, de menor a mayor: con [5, 15] hay tres columnas, menos de 5, de 5 a 15, y 15 o más.
+ * @template T
+ * @param {{ label: string, items: T[], value: (item: T) => number | null | undefined, steps: number[], format?: (n: number) => string, title: (item: T) => ReactNode, detail?: (item: T) => ReactNode, action?: (item: T) => ReactNode }} props
+ */
+export function Dots({ label, items, value, steps, format = (n) => n.toLocaleString(lang()), title, detail, action }) {
+  const [tocada, setTocada] = useState(/** @type {number | null} */ (null));
+  const [hasta, setHasta] = useState(DE_A);
+  const caja = useRef(/** @type {HTMLDivElement | null} */ (null));
+  const cortes = [...new Set(steps)].sort((a, b) => a - b);
+  const columnas = Array.from({ length: cortes.length + 1 }, () => /** @type {T[]} */ ([]));
+  // Si la app cambia los cortes, la columna tocada puede dejar de existir.
+  const elegida = tocada !== null && tocada < columnas.length ? tocada : null;
+  let sinDato = 0;
+  for (const x of items) {
+    const n = value(x);
+    if (typeof n !== 'number' || !Number.isFinite(n)) sinDato += 1;
+    else columnas[cortes.filter((s) => n >= s).length].push(x);
+  }
+  const mayor = Math.max(1, ...columnas.map((c) => c.length));
+  // Con miles, un punto vale por varios: se sigue leyendo y no traba el celular.
+  const porPunto = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].find((k) => mayor / k <= 150) ?? Math.ceil(mayor / 150);
+  const alto = Math.ceil(mayor / porPunto);
+  const porFila = Math.max(3, Math.ceil(Math.sqrt(alto * 0.45)));
+  const ancho = Math.min(porFila * 14, (ALTO_PUNTOS * porFila) / Math.ceil(alto / porFila));
+  const nombre = (/** @type {number} */ i) => (cortes.length === 0 ? label : i === 0 ? `${t('menosDe')} ${format(cortes[0])}` : i === cortes.length ? `${format(cortes[i - 1])} ${t('oMas')}` : `${format(cortes[i - 1])} ${t('a')} ${format(cortes[i])}`);
+  const elegir = (/** @type {number} */ i) => {
+    setTocada(i === elegida ? null : i);
+    setHasta(DE_A);
+  };
+  const tecla = (/** @type {import('react').KeyboardEvent} */ e) => {
+    const paso = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!paso) return;
+    e.preventDefault();
+    const todas = [.../** @type {HTMLDivElement} */ (caja.current).querySelectorAll('button')];
+    todas[Math.max(0, Math.min(todas.length - 1, todas.indexOf(/** @type {HTMLButtonElement} */ (document.activeElement)) + paso))]?.focus();
+  };
+  const suyos = elegida === null ? [] : columnas[elegida];
+  const notas = [porPunto > 1 && `${t('cadaPunto')} ${porPunto}.`, sinDato > 0 && `${sinDato} ${t('sinDato')}.`].filter(Boolean).join(' ');
+  return (
+    <div className="k-dots">
+      <div className="k-dots-cols" role="group" aria-label={label} ref={caja} onKeyDown={tecla}>
+        {columnas.map((c, i) => (
+          <button key={cortes[i] ?? 'mas'} type="button" className="k-dots-col" aria-pressed={i === elegida} aria-label={`${nombre(i)}: ${c.length}`} onClick={() => elegir(i)}>
+            <span className="k-dots-n">{c.length}</span>
+            <span className="k-dots-pila" style={{ gridTemplateColumns: `repeat(${porFila}, 1fr)`, width: ancho }}>
+              {Array.from({ length: Math.ceil(c.length / porPunto) }, (_, n) => <i key={n} />)}
+            </span>
+            <span className="k-dots-eje">{nombre(i)}</span>
+          </button>
+        ))}
+      </div>
+      <p className="k-muted" aria-live="polite">{elegida === null ? t('tocaTramo') : `${suyos.length} ${t('de')} ${items.length}: ${nombre(elegida)}.`}{notas && ` ${notas}`}</p>
+      {suyos.length > 0 && <List items={suyos.slice(0, hasta)} title={title} detail={detail} action={action} />}
+      {suyos.length > hasta && <div className="k-actions"><Button variant="secondary" size="sm" onClick={() => setHasta(hasta + DE_A)}>{t('mas')}</Button></div>}
     </div>
   );
 }

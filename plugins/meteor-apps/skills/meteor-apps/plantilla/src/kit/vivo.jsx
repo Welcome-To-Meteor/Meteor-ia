@@ -3,7 +3,7 @@
  * Lo usan los cuatro sistemas de diseño. Cómo se usa: GUIA.md. No lo cambies: lo tuyo va aparte.
  * @import { ReactNode, CSSProperties } from 'react'
  */
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 const ingles = () => document.documentElement.lang === 'en';
 const di = (/** @type {string} */ es, /** @type {string} */ en) => (ingles() ? en : es);
@@ -244,6 +244,7 @@ export function Sheet({ open, onClose, label, children }) {
   const papel = useRef(/** @type {HTMLDivElement | null} */ (null));
   const desde = useRef(/** @type {number | null} */ (null));
   const baja = useRef(0);
+  const conMenu = useRef(false); // con un menú abierto adentro, tocar el fondo cierra solo el menú
   useEffect(() => {
     const d = ref.current;
     if (!d || !open) return undefined;
@@ -262,7 +263,12 @@ export function Sheet({ open, onClose, label, children }) {
     mover(0);
   };
   return (
-    <dialog ref={ref} className="k-hoja" aria-label={label} onClick={(e) => e.target === ref.current && onClose()} onCancel={(e) => { e.preventDefault(); onClose(); }}>
+    <dialog
+      ref={ref} className="k-hoja" aria-label={label}
+      onPointerDown={() => { conMenu.current = Boolean(ref.current?.querySelector('.k-mas-t')); }}
+      onClick={(e) => e.target === ref.current && !conMenu.current && onClose()}
+      onCancel={(e) => { e.preventDefault(); onClose(); }}
+    >
       {open && (
         <div className="k-hoja-p" ref={papel} tabIndex={-1}>
           <button
@@ -275,6 +281,86 @@ export function Sheet({ open, onClose, label, children }) {
         </div>
       )}
     </dialog>
+  );
+}
+
+/** @typedef {{ id: string | number, label: string, detail?: string, icon?: IconName, run: () => void }} CreateOption */
+/**
+ * Un solo «+» para lo que se crea en una pantalla: el botón se abre en una tarjeta con las opciones. Entre dos y ocho.
+ * @param {{ label: string, options: CreateOption[] }} props
+ */
+export function CreateMenu({ label, options }) {
+  const [abierta, setAbierta] = useState(false);
+  const raiz = useRef(/** @type {HTMLSpanElement | null} */ (null));
+  const caja = useRef(/** @type {HTMLDivElement | null} */ (null));
+  const conTeclado = useRef(false);
+  const id = useId();
+  // Va en la capa de arriba (`popover`): una hoja o una tabla con desplazamiento la cortaban. Alineada a la derecha del
+  // botón, corrida lo que haga falta para que quepa, y hacia arriba si abajo no hay lugar.
+  useLayoutEffect(() => {
+    const el = caja.current;
+    if (!abierta || !el || !raiz.current) return;
+    el.showPopover?.();
+    const b = raiz.current.getBoundingClientRect();
+    const { clientWidth: ancho, clientHeight: alto } = document.documentElement;
+    const abajo = b.bottom + 8 + el.offsetHeight <= alto - 14;
+    el.style.left = `${Math.max(14, Math.min(b.right - el.offsetWidth, ancho - 14 - el.offsetWidth))}px`;
+    el.style.top = `${abajo ? b.bottom + 8 : Math.max(14, b.top - 8 - el.offsetHeight)}px`;
+  }, [abierta]);
+  useEffect(() => {
+    if (!abierta) return undefined;
+    if (conTeclado.current) caja.current?.querySelector('button')?.focus();
+    const afuera = (/** @type {PointerEvent} */ e) => { if (!raiz.current?.contains(/** @type {Node} */ (e.target))) setAbierta(false); };
+    const seCorrio = (/** @type {Event} */ e) => { if (!caja.current?.contains(/** @type {Node} */ (e.target))) setAbierta(false); };
+    document.addEventListener('pointerdown', afuera);
+    window.addEventListener('scroll', seCorrio, true);
+    window.addEventListener('resize', seCorrio);
+    return () => {
+      document.removeEventListener('pointerdown', afuera);
+      window.removeEventListener('scroll', seCorrio, true);
+      window.removeEventListener('resize', seCorrio);
+    };
+  }, [abierta]);
+  const cerrar = () => {
+    setAbierta(false);
+    raiz.current?.querySelector('button')?.focus({ preventScroll: true });
+  };
+  const tecla = (/** @type {import('react').KeyboardEvent} */ e) => {
+    if (!abierta) return;
+    if (e.repeat && e.key === 'Enter') { e.preventDefault(); return; } // sostenido, abría y elegía la primera
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); cerrar(); return; }
+    if (e.key === 'Tab') { setAbierta(false); return; }
+    const todas = [...(caja.current?.querySelectorAll('button') ?? [])];
+    const i = todas.indexOf(/** @type {HTMLButtonElement} */ (document.activeElement));
+    const a = { ArrowDown: i + 1, ArrowUp: i < 0 ? todas.length - 1 : i - 1, Home: 0, End: todas.length - 1 }[e.key];
+    if (a === undefined) return;
+    e.preventDefault();
+    todas[(a + todas.length) % todas.length]?.focus();
+  };
+  return (
+    <span className="k-mas" ref={raiz} onKeyDown={tecla}>
+      <button
+        type="button" className="m-btn m-btn-primary" aria-haspopup="menu" aria-expanded={abierta} aria-controls={abierta ? id : undefined}
+        onClick={(e) => {
+          conTeclado.current = e.detail === 0;
+          e.currentTarget.focus({ preventScroll: true }); // Safari no enfoca al hacer clic, y sin foco Escape cerraba la hoja y no el menú
+          setAbierta(!abierta);
+        }}
+      >
+        <Icon name="plus" /> {label}
+      </button>
+      {abierta && (
+        // Sin el `preventDefault`, un clic en el borde de la tarjeta le quitaba el foco al menú y Escape cerraba la hoja.
+        <div className="k-mas-t" id={id} popover="manual" role="menu" aria-label={label} ref={caja} onMouseDown={(e) => e.preventDefault()}>
+          {options.map((o) => (
+            <button key={o.id} type="button" role="menuitem" tabIndex={-1} onClick={() => { cerrar(); o.run(); }}>
+              <span className="k-mas-i"><Icon name={o.icon ?? 'plus'} size={20} /></span>
+              <span className="k-mas-x"><b>{o.label}</b>{o.detail && <small>{o.detail}</small>}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </span>
   );
 }
 

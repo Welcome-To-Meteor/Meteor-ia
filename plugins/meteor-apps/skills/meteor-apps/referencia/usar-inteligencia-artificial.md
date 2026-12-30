@@ -41,7 +41,7 @@ else mostrar('Sigue en curso'); // `running`: repite más tarde con la misma lla
 
 | `code` | Qué mostrar |
 |---|---|
-| `ai_quota_exceeded` | La app llegó a su tope de hoy. Vuelve mañana |
+| `ai_quota_exceeded` | La app llegó a su tope de hoy, que se renueva a la medianoche de la empresa, o su tope está en 0 y no vuelve hasta que lo suban. El código es el mismo: di que por ahora no está disponible, sin prometer cuándo vuelve |
 | `energy_depleted` | La empresa se quedó sin Energía. Quien administra la recarga |
 | `ai_limit_not_set`, `not_available` | Todavía no está habilitado en esta cuenta |
 | `action_text_not_allowed` | Falta que el dueño permita que se lea lo que se escribe en la app |
